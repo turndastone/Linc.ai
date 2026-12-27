@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>linc.ai</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <b class="logo">linc<span>.ai</span></b>
+  <nav id="nav" hidden>
+    <button data-view="create" class="tab">Video</button>
+    <button data-view="chat" class="tab">Chat</button>
+    <button data-view="library" class="tab">Library</button>
+    <button data-view="settings" class="tab">Settings</button>
+  </nav>
+</header>
+<div id="msg" role="status" hidden></div>
+<main>
+  <section id="auth" hidden>
+    <h1>Turn a picture or an idea into a shot.</h1>
+    <div class="panel social">
+      <button type="button" data-provider="google">Continue with Google</button>
+      <button type="button" data-provider="apple">Continue with Apple</button>
+      <button type="button" data-provider="github">Continue with GitHub</button>
+    </div>
+    <form id="authForm" class="panel">
+      <label>Email<input type="email" id="email" required autocomplete="email"></label>
+      <label>Password<input type="password" id="password" required minlength="8" autocomplete="current-password"></label>
+      <button class="primary" value="in">Sign in</button>
+      <button class="ghost" value="up">Create account</button>
+    </form>
+  </section>
+
+  <section id="create" hidden>
+    <form id="genForm">
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="image/png,image/jpeg,image/webp">
+        <img id="preview" alt="Selected start frame" hidden>
+        <span id="dropText">Tap to add a start image (optional)</span>
+      </label>
+      <button type="button" class="ghost" id="clearImg" hidden>Remove image</button>
+      <label>Your idea<textarea id="prompt" rows="4" maxlength="4000" required placeholder="A fisherman's canoe pushes into the surf at Elmina as the sun rises"></textarea></label>
+      <fieldset><legend>Camera move</legend><div id="presets" class="chips"></div></fieldset>
+      <label>Model<select id="model" required></select></label>
+      <div class="row">
+        <label>Length<select id="duration"></select></label>
+        <label>Quality<select id="resolution"></select></label>
+        <label>Shape<select id="ratio"></select></label>
+      </div>
+      <p class="note" id="price"></p>
+      <button class="primary" id="go">Generate video</button>
+    </form>
+  </section>
+
+  <section id="chat" hidden>
+    <div class="row two">
+      <label>Task<select id="mode"><option value="text">Text</option><option value="code">Code</option></select></label>
+      <label>Model<select id="textModel" required></select></label>
+    </div>
+    <p class="note" id="textPrice"></p>
+    <div id="thread" aria-live="polite"></div>
+    <form id="chatForm">
+      <label>Message<textarea id="chatInput" rows="3" maxlength="40000" required placeholder="Write a caption for my data bundle promo"></textarea></label>
+      <button class="primary" id="send">Send</button>
+      <button type="button" class="ghost" id="stop" hidden>Stop</button>
+      <button type="button" class="ghost" id="newChat">New chat</button>
+    </form>
+  </section>
+
+  <section id="library" hidden>
+    <div id="grid"></div>
+  </section>
+
+  <section id="settings" hidden>
+    <form id="keyForm" class="panel">
+      <h2>OpenRouter API key</h2>
+      <p class="note" id="keyState">Checking…</p>
+      <label>New key<input type="password" id="key" placeholder="sk-or-v1-…" autocomplete="off" required></label>
+      <button class="primary">Save key</button>
+      <button type="button" class="ghost" id="removeKey" hidden>Remove key</button>
+      <p class="note">Encrypted on the server and never sent back to the browser. Video, text and code generation spend your OpenRouter credits. Get a key at <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a>.</p>
+    </form>
+    <button class="ghost" id="signOut">Sign out</button>
+  </section>
+</main>
+<script src="format.js" type="module"></script>
+<script src="app.js" type="module"></script>
+</body>
+</html>
